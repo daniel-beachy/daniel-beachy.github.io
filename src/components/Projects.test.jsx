@@ -13,7 +13,7 @@ test("the NFL Season Tracker project opens the current dashboard", () => {
       "_blank",
       "noopener,noreferrer"
     );
-    expect(screen.getAllByRole("button", { name: /View project/ })).toHaveLength(11);
+    expect(screen.getAllByRole("button", { name: /View project/ })).toHaveLength(12);
   } finally {
     open.mockRestore();
   }
@@ -123,6 +123,22 @@ test("FlossForge opens the v2 rebuild", () => {
   }
 });
 
+test("Halfway Home opens the public demo on Cloudflare", () => {
+  const open = jest.spyOn(window, "open").mockImplementation(() => null);
+  try {
+    render(<Projects />);
+    const card = screen.getByText("Halfway Home").closest(".card");
+    fireEvent.click(within(card).getByRole("button", { name: /View project/ }));
+    expect(open).toHaveBeenCalledWith(
+      "https://halfway-home-demo.daniel-beachy.workers.dev/",
+      "_blank",
+      "noopener,noreferrer",
+    );
+  } finally {
+    open.mockRestore();
+  }
+});
+
 test("cards appear in the chosen order, each saying how it was built", () => {
   render(<Projects />);
   const titles = screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
@@ -138,6 +154,7 @@ test("cards appear in the chosen order, each saying how it was built", () => {
     "Secret Santa Coordinator",
     "FlossForge",
     "Cruise Guide",
+    "Halfway Home",
   ]);
   const deepRoots = screen.getByText("Deep Roots").closest(".card");
   within(deepRoots).getByText("Claude Opus 5.5");

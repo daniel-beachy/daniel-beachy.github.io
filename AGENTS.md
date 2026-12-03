@@ -93,7 +93,7 @@ The order is Daniel's choice, not chronological: the two hand-coded originals (N
 Visualizer) stay first, then the AI-built projects from favorite to least favorite. As of
 2026-10-23 (reordered by Daniel) that is: Deep Roots, Genome Dashboard, Gospels Explorer, Game Pass
 Companion, NFL Season Tracker, Sunday HQ, Secret Santa Coordinator, FlossForge, Cruise Guide (added
-2026-10-25, making 11 cards, so it sits alone in the last row). Never reorder unasked.
+2026-10-25), Halfway Home (added 2026-12-03, making 12 cards). Never reorder unasked.
 
 ### "Built with" label (required on every card)
 
@@ -137,6 +137,13 @@ Current provenance:
   the v1 card on 2026-11-08. The thumbnail is the Golden Meander design page (a gold Greek key on
   navy); Daniel picked it over the Big Blue Ombre LOVE bracelet, which he found too loud. V1
   (`flossforge/`, Claude Opus 5 via Copilot CLI) was archived on 2026-11-10.
+
+- Halfway Home (`halfway-home`, private repo): Claude Opus 5.5 (Claude Code). The card links to the
+  public demo Worker (`halfway-home-demo`), which uses moved work locations; never link the real
+  `halfway-home` Worker. The thumbnail is the demo's default view (rentals list plus commute zones).
+  `scripts/screenshot.sh` gives a blank image for WebGL maps (`--disable-gpu`, and virtual time never
+  settles), so it was captured with Playwright's Chromium and software WebGL at the same 1200×750, 1×,
+  dark settings.
 
 ### Project-side convention
 

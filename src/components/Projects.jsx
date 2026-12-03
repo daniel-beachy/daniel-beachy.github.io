@@ -11,6 +11,7 @@ import genomeDashboard from "../img/genome-dashboard-image.png";
 import gamePassCompanion from "../img/game-pass-companion-image.png";
 import gospelsExplorer from "../img/gospels-explorer-image.png";
 import cruiseGuide from "../img/cruise-guide-image.png";
+import halfwayHome from "../img/halfway-home-image.png";
 
 const Projects = () => {
   // Display order is deliberate (Daniel's call), not chronological: the two hand-coded originals
@@ -92,6 +93,13 @@ const Projects = () => {
       title: "Cruise Guide",
       buttonUrl: "cruise-guide-v1/",
       description: "An offline Mexican Riviera cruise guide.",
+      builtWith: { kind: "ai", label: "Claude Opus 5.5" },
+    },
+    {
+      imgUrl: halfwayHome,
+      title: "Halfway Home",
+      buttonUrl: "https://halfway-home-demo.daniel-beachy.workers.dev/",
+      description: "Find rentals where two commutes both work, ranked by real monthly cost.",
       builtWith: { kind: "ai", label: "Claude Opus 5.5" },
     },
   ];
