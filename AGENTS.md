@@ -16,9 +16,22 @@ Most requests are "add my new project as a card" or "update a card". Follow the 
 | Thumbnail tool | `scripts/screenshot.sh` |
 | Link preview (Open Graph) | `public/og-image.png`, tags in `public/index.html`, source and render command in `scripts/og-image.html` |
 | Deploy | `.github/workflows/deploy.yml` (every push to `main`) |
+| Gag mode (hidden toys) | `src/gag/`, eye assets in `src/img/gag/`, eye-cutting script in `scripts/gag-eyes/` |
 
 Each project lives in its own folder next to this one (`~/AI_PROJECTS/<repo>`) and its own GitHub
 repo. Never edit a project's code from here unless asked.
+
+## Gag mode
+
+A hidden, deliberately silly layer on the hero (Daniel's idea, added 2026-12-09). Visitors only find
+it by typing `gag`, adding `?gag` to the URL (`?gag=off` turns it off), tapping "Hi, I'm Daniel."
+five times, or pressing the quiet "do not press" button at the very bottom of the page (the phone
+way in). Once on, a 🤡 button opens a panel with a switch per toy: throwable face, ow reactions,
+knockable headline, throw counter (per browser), face clones, creepy eyes (his real irises cut from
+the portrait), honest headlines, runaway "Hire me" button, and a Konami-code ball pit. Settings live
+in `localStorage`. Matter.js is lazy-loaded, so the normal page doesn't download it. With gag mode
+off the page must look exactly as before. If the portrait changes, re-cut the eyes with
+`scripts/gag-eyes/`.
 
 ## Adding a project card
 
