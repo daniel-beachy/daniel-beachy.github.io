@@ -77,7 +77,7 @@ const HeroPhysics = ({ heroRef, portraitRef, src }) => {
       });
     }
     w.colliders = [];
-    hero.querySelectorAll(".hero-actions .hero-button:not(.runaway-button)").forEach((el) => {
+    hero.querySelectorAll(".hero-actions .hero-button").forEach((el) => {
       const m = measure(el);
       const body = Bodies.rectangle(m.x, m.y, m.w, m.h, { isStatic: true, label: "button", chamfer: { radius: 10 } });
       Composite.add(w.engine.world, body);
@@ -286,21 +286,32 @@ const HeroPhysics = ({ heroRef, portraitRef, src }) => {
   const physicsKey = `${opts.current.throwFace}${opts.current.knockWords}${opts.current.clones}`;
   useEffect(() => reset, [physicsKey, reset]);
 
-  // Grab the portrait: it pops out of its frame and becomes a ball.
+  // Press the portrait: the first press pops the real face out of its frame,
+  // and every press on the empty frame after that pulls out another (smaller) clone.
   useEffect(() => {
     const frame = portraitRef.current;
-    if (!frame || !opts.current.throwFace) return undefined;
+    const { throwFace, clones } = opts.current;
+    if (!frame || (!throwFace && !clones)) return undefined;
     frame.classList.add("gag-grabbable");
     const down = (e) => {
       if (e.button > 0) return;
       e.preventDefault();
       const w = ensureWorld();
-      const existing = w.mainId && w.faces.get(w.mainId);
-      if (existing) return;
       const h = heroRef.current.getBoundingClientRect();
       const r = frame.getBoundingClientRect();
-      const body = addFace(r.left - h.left + r.width / 2, r.top - h.top + r.height / 2, r.width / 2, true);
-      frame.classList.add("gag-empty");
+      const mainOut = w.mainId && w.faces.get(w.mainId);
+      if (throwFace && !mainOut) {
+        const body = addFace(r.left - h.left + r.width / 2, r.top - h.top + r.height / 2, r.width / 2, true);
+        frame.classList.add("gag-empty");
+        startDrag(body, e.clientX, e.clientY);
+        return;
+      }
+      if (!clones) return;
+      const hero = heroRef.current;
+      const p = rel(e.clientX, e.clientY);
+      const base = Math.min(Math.max(hero.clientWidth * 0.045, 26), 58);
+      const body = addFace(p.x, p.y, base * (0.75 + Math.random() * 0.55), false);
+      Body.setAngularVelocity(body, (Math.random() - 0.5) * 0.2);
       startDrag(body, e.clientX, e.clientY);
     };
     frame.addEventListener("pointerdown", down);
@@ -308,26 +319,8 @@ const HeroPhysics = ({ heroRef, portraitRef, src }) => {
       frame.removeEventListener("pointerdown", down);
       frame.classList.remove("gag-grabbable");
     };
-  }, [physicsKey, portraitRef, heroRef, ensureWorld, addFace, startDrag]);
-
-  // Click empty space in the hero to spawn a clone.
-  useEffect(() => {
-    const hero = heroRef.current;
-    if (!hero || !opts.current.clones) return undefined;
-    const click = (e) => {
-      if (e.target.closest("a, button, .gag-face, .portrait-frame, .gag-panel-wrap")) return;
-      const w = world.current;
-      if (w && performance.now() - w.lastDragEnd < 300) return;
-      const p = rel(e.clientX, e.clientY);
-      const base = Math.min(Math.max(hero.clientWidth * 0.045, 26), 58);
-      const body = addFace(p.x, p.y, base * (0.75 + Math.random() * 0.55), false);
-      Body.setVelocity(body, { x: (Math.random() - 0.5) * 6, y: -2 - Math.random() * 3 });
-      Body.setAngularVelocity(body, (Math.random() - 0.5) * 0.2);
-    };
-    hero.addEventListener("click", click);
-    return () => hero.removeEventListener("click", click);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [physicsKey, heroRef, addFace]);
+  }, [physicsKey, portraitRef, heroRef, ensureWorld, addFace, startDrag]);
 
   // Words change (honest headlines) or the window resizes: re-measure.
   useEffect(() => {

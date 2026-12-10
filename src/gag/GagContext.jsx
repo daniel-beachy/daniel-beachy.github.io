@@ -18,10 +18,9 @@ export const FEATURES = [
   { key: "reactions", label: "Ow reactions", hint: "Squish and complain on impact." },
   { key: "knockWords", label: "Knockable headline", hint: "The face knocks words off the line." },
   { key: "counter", label: "Throw counter", hint: "Daniel has been thrown N times." },
-  { key: "clones", label: "Face clones", hint: "Click empty space in the hero to spawn a face." },
+  { key: "clones", label: "Face clones", hint: "Press the empty portrait frame to pull out another Daniel." },
   { key: "eyes", label: "Creepy eyes", hint: "My real eyes follow the cursor. Dizzy after spins." },
   { key: "headlines", label: "Honest headlines", hint: "The headline admits how this site got made." },
-  { key: "runaway", label: "Runaway Hire me", hint: "A button that won't let you click it." },
   { key: "ballPit", label: "Ball pit (Konami)", hint: "↑↑↓↓←→←→BA or the button below." },
 ];
 

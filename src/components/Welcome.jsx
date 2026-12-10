@@ -3,7 +3,6 @@ import profile from "../img/profile-dark-bg.webp";
 import { useGag, useSecretTaps } from "../gag/GagContext";
 import Headline from "../gag/Headline";
 import FollowEyes from "../gag/FollowEyes";
-import RunawayButton from "../gag/RunawayButton";
 
 // The physics toy pulls in Matter.js, so it only loads when gag mode is on.
 const HeroPhysics = lazy(() => import("../gag/HeroPhysics"));
@@ -56,7 +55,6 @@ const Welcome = () => {
           >
             Resume <span aria-hidden="true">↗</span>
           </a>
-          {gag.on("runaway") && <RunawayButton />}
         </div>
       </div>
       {physics && (

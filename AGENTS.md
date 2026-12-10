@@ -27,8 +27,8 @@ A hidden, deliberately silly layer on the hero (Daniel's idea, added 2026-12-09)
 it by typing `gag`, adding `?gag` to the URL (`?gag=off` turns it off), tapping "Hi, I'm Daniel."
 five times, or pressing the quiet "do not press" button at the very bottom of the page (the phone
 way in). Once on, a 🤡 button opens a panel with a switch per toy: throwable face, ow reactions,
-knockable headline, throw counter (per browser), face clones, creepy eyes (his real irises cut from
-the portrait), honest headlines, runaway "Hire me" button, and a Konami-code ball pit. Settings live
+knockable headline, throw counter (per browser), face clones (press the empty portrait frame), creepy eyes (his real irises cut from
+the portrait), honest headlines, and a Konami-code ball pit. Settings live
 in `localStorage`. Matter.js is lazy-loaded, so the normal page doesn't download it. With gag mode
 off the page must look exactly as before. If the portrait changes, re-cut the eyes with
 `scripts/gag-eyes/`.
