@@ -63,13 +63,13 @@ test("Deep Roots opens the GitHub Pages app", () => {
   }
 });
 
-test("Genome Dashboard opens the GitHub Pages demo", () => {
+test("Genome Hub opens the GitHub Pages demo", () => {
   const open = jest.spyOn(window, "open").mockImplementation(() => null);
   try {
     render(<Projects />);
-    const card = screen.getByText("Genome Dashboard").closest(".card");
+    const card = screen.getByText("Genome Hub").closest(".card");
     fireEvent.click(within(card).getByRole("button", { name: /View project/ }));
-    expect(open).toHaveBeenCalledWith("wgs-analysis-v1/", "_blank", "noopener,noreferrer");
+    expect(open).toHaveBeenCalledWith("genome-hub/", "_blank", "noopener,noreferrer");
   } finally {
     open.mockRestore();
   }
@@ -146,7 +146,7 @@ test("cards appear in the chosen order, each saying how it was built", () => {
     "N-Queens",
     "Sorting Visualizer",
     "Deep Roots",
-    "Genome Dashboard",
+    "Genome Hub",
     "Gospels Explorer",
     "Game Pass Companion",
     "NFL Season Tracker",

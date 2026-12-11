@@ -104,7 +104,7 @@ The script handles size, scale, chrome and wait time. Dark mode is forced via th
 
 The order is Daniel's choice, not chronological: the two hand-coded originals (N-Queens, Sorting
 Visualizer) stay first, then the AI-built projects from favorite to least favorite. As of
-2026-10-23 (reordered by Daniel) that is: Deep Roots, Genome Dashboard, Gospels Explorer, Game Pass
+2026-10-23 (reordered by Daniel) that is: Deep Roots, Genome Hub, Gospels Explorer, Game Pass
 Companion, NFL Season Tracker, Sunday HQ, Secret Santa Coordinator, FlossForge, Cruise Guide (added
 2026-10-25), Halfway Home (added 2026-12-03, making 12 cards). Never reorder unasked.
 
@@ -136,7 +136,7 @@ Current provenance:
   1200×750 with `sips -z 750 1200`, so the whole map fits; Daniel asked for that zoomed-out view.
 - Game Pass Companion (`game-pass-companion-v1`): Claude Opus 5.5 (Claude Code). The thumbnail is the
   It Takes Two detail view, showing a Claude-written note.
-- Genome Dashboard (`wgs-analysis-v1`): Claude Opus 5.5. Steps 0–8 came from Copilot CLI session `01783dc9…`
+- Genome Hub (`genome-hub`, formerly Genome Dashboard, `wgs-analysis-v1`): Claude Opus 5.5. Steps 0–8 came from Copilot CLI session `01783dc9…`
   (Opus 5.5, with Claude Sonnet 5 subagents), later steps from Claude Code. The card shows the public HG002
   demo, never Daniel's own genome.
 - Cruise Guide (`cruise-guide-v1`): Claude Opus 5.5 (claude.ai chat, deployed with Claude Code). The
