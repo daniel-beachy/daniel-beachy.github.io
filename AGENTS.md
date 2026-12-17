@@ -18,7 +18,7 @@ Most requests are "add my new project as a card" or "update a card". Follow the 
 | Deploy | `.github/workflows/deploy.yml` (every push to `main`) |
 | Gag mode (hidden toys) | `src/gag/`, eye assets in `src/img/gag/`, eye-cutting script in `scripts/gag-eyes/` |
 
-Each project lives in its own folder next to this one (`~/AI_PROJECTS/<repo>`) and its own GitHub
+Each project lives in its own folder next to this one (`~/projects/<repo>`) and its own GitHub
 repo. Never edit a project's code from here unless asked.
 
 ## Gag mode
