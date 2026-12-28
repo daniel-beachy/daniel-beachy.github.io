@@ -1,4 +1,6 @@
 import React from "react";
+
+// The link stretches over the whole card (see .project-link::after), so a tap anywhere opens it.
 const ProjectCard = ({ imgUrl, title, buttonUrl, description, builtWith }) => {
   return (
     <article className="card project-card">
@@ -23,12 +25,15 @@ const ProjectCard = ({ imgUrl, title, buttonUrl, description, builtWith }) => {
         <div className="project-copy">
           <div className="project-title-row">
             <h3>{title}</h3>
-            <button
+            <a
               className="project-link"
-              onClick={() => window.open(buttonUrl, "_blank", "noopener,noreferrer")}
+              href={buttonUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${title}`}
             >
-              View project <span aria-hidden="true">↗</span>
-            </button>
+              Open <span aria-hidden="true">↗</span>
+            </a>
           </div>
           <p>{description}</p>
         </div>
