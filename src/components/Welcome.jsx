@@ -47,14 +47,6 @@ const Welcome = () => {
           >
             See my projects <span aria-hidden="true">↓</span>
           </button>
-          <a
-            className="hero-button hero-button-secondary"
-            href="https://github.com/daniel-beachy/daniel-beachy.github.io/blob/main/resume.png?raw=true"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Resume <span aria-hidden="true">↗</span>
-          </a>
         </div>
       </div>
       {physics && (
