@@ -8,7 +8,10 @@ const ProjectCard = ({ imgUrl, title, buttonUrl, description, builtWith }) => {
         <img
           src={imgUrl}
           alt={`${title} project preview`}
+          width="1200"
+          height="750"
           loading="lazy"
+          decoding="async"
         />
         {builtWith && (
           <span

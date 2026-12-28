@@ -58,7 +58,9 @@ test("the favorites come first, then everything else in the chosen order", () =>
 test("every card has a picture, a sentence and says how it was built", () => {
   const { container } = render(<Projects />);
   container.querySelectorAll(".card").forEach((card) => {
-    expect(card.querySelector("img")).toHaveAttribute("src");
+    // The small WebP copy (scripts/thumbs.py), only fetched when it scrolls near.
+    expect(card.querySelector("img").getAttribute("src")).toMatch(/-image\.webp$/);
+    expect(card.querySelector("img")).toHaveAttribute("loading", "lazy");
     expect(card.querySelector("p").textContent).toMatch(/^[A-Z].{30,90}\.$/);
     expect(card.querySelector(".project-built").textContent).toMatch(/^Built/);
   });

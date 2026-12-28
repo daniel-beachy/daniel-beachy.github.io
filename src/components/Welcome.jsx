@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useRef } from "react";
-import profile from "../img/profile-dark-bg.webp";
+import profile from "../img/profile-dark-bg-1140.webp";
 import { useGag, useSecretTaps } from "../gag/GagContext";
 import Headline from "../gag/Headline";
 import FollowEyes from "../gag/FollowEyes";

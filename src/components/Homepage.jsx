@@ -2,7 +2,7 @@ import React, { Suspense, lazy } from "react";
 import Header from "./Header";
 import Welcome from "./Welcome";
 import Projects from "./Projects";
-import profile from "../img/profile-dark-bg.webp";
+import profile from "../img/profile-dark-bg-1140.webp";
 import { GagProvider, useGag } from "../gag/GagContext";
 import GagPanel from "../gag/GagPanel";
 import GagSwitch from "../gag/GagSwitch";
