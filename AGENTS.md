@@ -8,13 +8,13 @@ Most requests are "add my new project as a card" or "update a card". Follow the 
 
 | What | Where |
 | --- | --- |
-| Project list (cards) | `src/components/Projects.jsx` (one object per card) |
+| Project list (cards) | `src/components/Projects.jsx` (one object per card; `FAVORITES` at the top picks the big cards) |
 | Card markup | `src/components/ProjectCard.jsx` |
 | Card tests | `src/components/Projects.test.jsx` |
-| Thumbnails | `src/img/<slug>-image.png` |
-| Styles | `src/custom.scss` (`.projects-grid` is 2 columns, 1 on phones) |
+| Thumbnails | `src/img/<slug>-image.png` is the source, `<slug>-image.webp` is what the page loads (`scripts/thumbs.py` writes it) |
+| Styles | `src/custom.scss` (`.projects-favorites`: one full-width card, then pairs; `.projects-grid`: 3 columns, 2 on tablets; both 1 on phones) |
 | Thumbnail tool | `scripts/screenshot.sh` |
-| Link preview (Open Graph) | `public/og-image.png`, tags in `public/index.html`, source and render command in `scripts/og-image.html` |
+| Link preview (Open Graph) | `public/og-image.jpg`, tags in `public/index.html`, source and render command in `scripts/og-image.html` |
 | Deploy | `.github/workflows/deploy.yml` (every push to `main`) |
 | Gag mode (hidden toys) | `src/gag/`, eye assets in `src/img/gag/`, eye-cutting script in `scripts/gag-eyes/` |
 
@@ -31,7 +31,7 @@ knockable headline, throw counter (per browser), face clones (press the empty po
 the portrait), honest headlines, and a Konami-code ball pit. Settings live
 in `localStorage`. Matter.js is lazy-loaded, so the normal page doesn't download it. With gag mode
 off the page must look exactly as before. If the portrait changes, re-cut the eyes with
-`scripts/gag-eyes/`.
+`scripts/gag-eyes/` and run `scripts/thumbs.py` (the page loads a 1140 px copy of the portrait).
 
 ## Adding a project card
 
@@ -43,19 +43,19 @@ off the page must look exactly as before. If the portrait changes, re-cut the ey
 2. **Make the thumbnail** (spec below):
    `scripts/screenshot.sh "<live url>" <slug>`. Then **open the PNG and look at it**. If you're not
    sure which view Daniel would find most eye-catching, capture several candidates and let him pick
-   before you go on (see "Pick the most eye-catching view").
-3. **Add the card** to the `projects` array in `Projects.jsx` and import the image at the top. Ask
-   Daniel where it goes in the order (see "Card order"); if he doesn't say, put it last.
+   before you go on (see "Pick the most eye-catching view"). Then run `python3 scripts/thumbs.py`.
+3. **Add the card** to the `projects` array in `Projects.jsx` and import the `.webp` at the top. Ask
+   Daniel where it goes in the order (see "Card order"); if he doesn't say, put it just before the
+   NFL Season Tracker, which stays last.
    ```js
-   import deepRoots from "../img/deep-roots-image.png";
+   import deepRoots from "../img/deep-roots-image.webp";
    // …
    { imgUrl: deepRoots, title: "Deep Roots", buttonUrl: "time-tree-v1/",
      description: "Pick any two living things and find out how long ago they were family.",
      builtWith: { kind: "ai", label: "Claude Opus 5.5" } },
    ```
-4. **Update the tests** in `Projects.test.jsx`: change the `toHaveLength(N)` card count, update the
-   expected title order in the "chosen order" test, and add a test that clicking the new card's
-   button opens its URL (copy an existing test).
+4. **Update the tests** in `Projects.test.jsx`: add the title and URL to the table at the top, the
+   title to `GRID` (or the favorites), and raise the `toHaveLength(N)` link count.
 5. **Verify**, then **deploy** (sections below).
 
 ### Thumbnail spec
@@ -94,19 +94,26 @@ The script handles size, scale, chrome and wait time. Dark mode is forced via th
 
 - **Title:** the app's display name ("Sunday HQ", "Deep Roots"), not the repo name.
 - **Description:** one short, casual sentence of about 50–80 characters, ending with a period. Say
-  what it does for the visitor, with no tech stack and no marketing words. Examples:
-  "A little visual solver for the N-Queens puzzle." "All the fantasy football stuff I want to see on
-  Sundays."
-- The grid has 2 columns, so an odd number of cards leaves one alone in the last row. Mention this
-  to Daniel rather than changing the layout unasked.
+  what the visitor would do there, with no tech stack and no marketing words. Examples:
+  "Pick any two living things and find out how long ago they were family." "Follow all your fantasy
+  football teams on one screen on Sundays."
+- The whole card is a link (`.project-link::after` covers it), so don't put another link inside one.
+- The page is for friends, not employers: no resume link or work talk (`resume.png` stays in the repo).
+- 11 cards in 3 columns leave a gap in the last row. Mention this to Daniel rather than changing the
+  layout unasked.
 
 ### Card order
 
-The order is Daniel's choice, not chronological: the two hand-coded originals (N-Queens, Sorting
-Visualizer) stay first, then the AI-built projects from favorite to least favorite. As of
-2026-10-23 (reordered by Daniel) that is: Deep Roots, Genome Hub, Gospels Explorer, Game Pass
-Companion, NFL Season Tracker, Sunday HQ, Secret Santa Coordinator, FlossForge, Cruise Guide (added
-2026-10-25), Halfway Home (added 2026-12-03, making 12 cards). Never reorder unasked.
+Since 2026-12-28 the page has two parts, 16 cards in all:
+
+- **Favorites**, large at the top, from the `FAVORITES` list: Deep Roots, Gospels Explorer, NFL Hub,
+  Finance Hub, Genome Hub.
+- **Everything else**, in the order of the `projects` list: the two hand-coded originals (N-Queens,
+  Sorting Visualizer), then Game Pass Companion, Sunday HQ, Secret Santa Coordinator, FlossForge,
+  Cruise Guide, Halfway Home, Human Story, Travel Hub, and NFL Season Tracker last (NFL Hub took its
+  place).
+
+The order is Daniel's choice, not chronological. Never reorder unasked.
 
 ### "Built with" label (required on every card)
 
@@ -131,6 +138,11 @@ How to find it for a past project:
 
 Current provenance:
 - Deep Roots: Claude Opus 5.5 (Claude Code).
+- Human Story (`time-tree-v1/#/human`, part of Deep Roots with its own card), NFL Hub (`nfl-hub`),
+  Finance Hub (`finance-hub`) and Travel Hub (`travel-hub`): Claude Opus 5.6 (Claude Code), the model
+  named in most of their commit trailers; earlier commits name Opus 5.5 and some planning Fable 5.2.
+  Finance Hub and Travel Hub are public demos on made-up data. Thumbnails: the Roman Empire stop, the
+  Season odds chart, the retirement plan (`/plan`) and the made-up Crete trip.
 - Gospels Explorer (`gospels-explorer-v1`): Claude Opus 5.5 (Claude Code). The thumbnail is the home
   page (headline plus the four-Gospel ribbon map) captured at a 1920×1200 window and scaled down to
   1200×750 with `sips -z 750 1200`, so the whole map fits; Daniel asked for that zoomed-out view.
@@ -138,7 +150,7 @@ Current provenance:
   It Takes Two detail view, showing a Claude-written note.
 - Genome Hub (`genome-hub`, formerly Genome Dashboard, `wgs-analysis-v1`): Claude Opus 5.5. Steps 0–8 came from Copilot CLI session `01783dc9…`
   (Opus 5.5, with Claude Sonnet 5 subagents), later steps from Claude Code. The card shows the public HG002
-  demo, never Daniel's own genome.
+  demo, never Daniel's own genome. The thumbnail is its Highlights page.
 - Cruise Guide (`cruise-guide-v1`): Claude Opus 5.5 (claude.ai chat, deployed with Claude Code). The
   thumbnail is the dark-mode Trip tab route chart, scrolled to its southern half (Cabo, Mazatlán,
   Puerto Vallarta); Daniel picked it over the whole-chart view. The guide deliberately has **no "More projects"
@@ -174,8 +186,8 @@ CI=true npx react-scripts test --watchAll=false
 BROWSER=none PORT=3000 npm start             # http://localhost:3000
 ```
 
-Scroll to "Personal projects". Check the new card at desktop width and phone width (one column). The
-image should fill the card's media area with no letterboxing, and the "View project" button should
+Scroll to "Try one of these". Check the new card at desktop width and phone width (one column). The
+image should fill the card's media area with no letterboxing, and the card should
 open the right URL.
 
 ## Deploy

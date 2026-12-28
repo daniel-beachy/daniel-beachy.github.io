@@ -1,21 +1,21 @@
 import React from "react";
 import ProjectCard from "./ProjectCard";
-import nqueens from "../img/nqueens-image.png";
-import sorting from "../img/sorting-image.png";
-import nflTracker from "../img/nfl-tracker-image.png";
-import flossforge from "../img/flossforge-image.png";
-import sundayHq from "../img/sunday-hq-image.png";
-import secretSanta from "../img/secret-santa-coordinator-image.png";
-import deepRoots from "../img/deep-roots-image.png";
-import genomeHub from "../img/genome-hub-image.png";
-import gamePassCompanion from "../img/game-pass-companion-image.png";
-import gospelsExplorer from "../img/gospels-explorer-image.png";
-import cruiseGuide from "../img/cruise-guide-image.png";
-import halfwayHome from "../img/halfway-home-image.png";
-import humanStory from "../img/human-story-image.png";
-import nflHub from "../img/nfl-hub-image.png";
-import financeHub from "../img/finance-hub-image.png";
-import travelHub from "../img/travel-hub-image.png";
+import nqueens from "../img/nqueens-image.webp";
+import sorting from "../img/sorting-image.webp";
+import nflTracker from "../img/nfl-tracker-image.webp";
+import flossforge from "../img/flossforge-image.webp";
+import sundayHq from "../img/sunday-hq-image.webp";
+import secretSanta from "../img/secret-santa-coordinator-image.webp";
+import deepRoots from "../img/deep-roots-image.webp";
+import genomeHub from "../img/genome-hub-image.webp";
+import gamePassCompanion from "../img/game-pass-companion-image.webp";
+import gospelsExplorer from "../img/gospels-explorer-image.webp";
+import cruiseGuide from "../img/cruise-guide-image.webp";
+import halfwayHome from "../img/halfway-home-image.webp";
+import humanStory from "../img/human-story-image.webp";
+import nflHub from "../img/nfl-hub-image.webp";
+import financeHub from "../img/finance-hub-image.webp";
+import travelHub from "../img/travel-hub-image.webp";
 
 // The big cards at the top, in this order. Change this line to change the favorites; every other
 // project goes in the grid below, in the order of the list further down.

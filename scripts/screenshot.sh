@@ -4,7 +4,8 @@
 #   scripts/screenshot.sh <url> <slug>
 #   scripts/screenshot.sh "https://daniel-beachy.github.io/time-tree-v1/#/relate/Balaenoptera%20musculus/Hippopotamus%20amphibius" deep-roots
 #
-# Writes src/img/<slug>-image.png. Always open the result and look at it before committing.
+# Writes src/img/<slug>-image.png. Always open the result and look at it before committing, then run
+# scripts/thumbs.py to write the WebP copy that the page loads.
 set -euo pipefail
 
 url="${1:?usage: scripts/screenshot.sh <url> <slug>}"
