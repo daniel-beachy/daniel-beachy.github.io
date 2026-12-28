@@ -9,6 +9,7 @@ Newest last. One line per event: `YYYY-MM-DD HH:MM UTC | lock, done or blocked |
 2026-12-28 10:11 UTC | lock | W2
 2026-12-28 10:14 UTC | done | W2 | Five favorites large at the top (one list, FAVORITES, in Projects.jsx), 11 more cards below, NFL Season Tracker last. A tap anywhere on a card opens it. Resume button gone, resume.png kept. 19 tests pass; seen at 1440, 1024, 768 and 375 px (the site has one dark look, no light one). Gag mode tried by typing, five taps, a throw and the ball pit; nothing new hints at it when off. The merged branches wip-W1 and wip-W2 are still on GitHub: deleting is refused (403) from the cloud. Not tried on a real phone, Safari or Firefox.
 2026-12-28 10:14 UTC | lock | W3
+2026-12-28 10:18 UTC | done | W3 | Published (workflow green). The page loads WebP thumbnails (lazy) and a 116 KB portrait instead of the 4.4 MB one; originals stay as sources and `scripts/thumbs.py` rewrites the copies. New link preview, `og-image.jpg`, looked at; AGENTS.md has the new order, provenance and steps. All 16 cards clicked on the live page and each site opened with content. 19 tests pass, gag mode tried again. Every item above the extra round is done. Not checked: the link preview inside a real chat app, a real phone, Safari, Firefox. wip-W1 to W3 are merged but can't be deleted from the cloud (403). Subagents: none
 
 ## For the owner
 
